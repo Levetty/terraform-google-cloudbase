@@ -9,6 +9,28 @@ variable "enable_all_apis" {
   type        = bool
 }
 
+variable "enable_cnapp" {
+  default     = false
+  description = "(optional) Grant the permissions for vulnerability scanning (CWPP)"
+  type        = bool
+}
+
+variable "cloudbase_role_permissions_cwpp" {
+  type        = list(string)
+  description = "(optional) The list of permissions added when enable_cnapp is true"
+  default = [
+    "compute.disks.createSnapshot",
+    "compute.disks.setLabels",
+    "compute.snapshots.create",
+    "compute.snapshots.delete",
+    "compute.snapshots.deleteTagBinding",
+    "compute.snapshots.get",
+    "compute.snapshots.setIamPolicy",
+    "compute.snapshots.setLabels",
+    "compute.snapshots.useReadOnly",
+  ]
+}
+
 variable "cloudbase_role_permissions" {
   type        = list(string)
   description = "(require) The list of permissions for the default role"
