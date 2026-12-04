@@ -11,10 +11,12 @@ resource "google_service_account" "cloudbase_service_account" {
 }
 
 resource "google_project_iam_custom_role" "cloudbase_project_custom_role" {
-  project     = var.project_id
-  role_id     = "cloudbaseViewer${random_string.unique_id.result}"
-  title       = "Cloudbase Viewer ${random_string.unique_id.result}"
-  permissions = var.cloudbase_role_permissions
+  project = var.project_id
+  role_id = "cloudbaseViewer${random_string.unique_id.result}"
+  title   = "Cloudbase Viewer ${random_string.unique_id.result}"
+  permissions = var.enable_cnapp ? concat(
+    var.cloudbase_role_permissions, var.cloudbase_role_permissions_cwpp
+  ) : var.cloudbase_role_permissions
 }
 
 resource "google_project_iam_member" "bind_security_reviewer_role" {
