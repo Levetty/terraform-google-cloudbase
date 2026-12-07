@@ -19,6 +19,8 @@ variable "cloudbase_role_permissions_cwpp" {
   type        = list(string)
   description = "(optional) The list of permissions added when enable_cnapp is true"
   default = [
+    "artifactregistry.repositories.downloadArtifacts",
+    "cloudfunctions.functions.sourceCodeGet",
     "compute.disks.createSnapshot",
     "compute.disks.setLabels",
     "compute.snapshots.create",
@@ -1843,7 +1845,5 @@ variable "cloudbase_role_permissions" {
     "workstations.workstationClusters.get",
     "workstations.workstationConfigs.get",
     "workstations.workstations.get",
-    "cloudfunctions.functions.sourceCodeGet",
-    "artifactregistry.repositories.downloadArtifacts",
   ]
 }
